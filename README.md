@@ -25,7 +25,7 @@ The **Amazon Shopping App** is a mobile-focused web shopping experience that hel
 | 4 | **Checkout and Payment** | Choose a delivery address and payment method, review the order, and place it. | Abdulrahman Izazi | `19008996` |
 | 5 | **Orders and Tracking** | View previous/current orders and check delivery progress and estimated arrival. |Abdelrahman Ghazal https://github.com/Abdelrahman-K-Ghazal/OrderDetails.git| `19004556` |
 | 6 | **Wishlist** | Save products for later, move saved items to the cart, and remove items when no longer needed. | Saeed Ahmed | `19004293` |
-| 7 | **Notifications** | Receive updates about important account activities, order progress, and special offers. | Omar Gohar | `19008090` |
+| 7 | **Notifications** | Receive updates about important account activities, order progress, and special offers. | Omar Gohar https://github.com/oo228/code-Omar-project-.git| `19008090` |
 
 ---
 
