@@ -20,7 +20,7 @@ The **Amazon Shopping App** is a mobile-focused web shopping experience that hel
 | # | Feature | Description | Owner Name | Student ID |
 |---|---------|-------------|------------|------------|
 | 1 | **Search and Browse** | Search by product name or keyword, browse categories, and view matching products. | Abdelrahman Sameh https://github.com/abdelrahmanhafez1107-lang/Abdelrahman-Sameh-19006344-tut2-search-and-browse-page-home-page/tree/main| `19006344` |
-| 2 | **Product Details** | View product images, price, description, availability, ratings, and reviews. | Mahmoud Kalash | `19005706` |
+| 2 | **Product Details** | View product images, price, description, availability, ratings, and reviews. | Mahmoud Kalash https://github.com/M-Kalash/Feature-2-Product-Details---Mahmoud-Kalash | `19005706` |
 | 3 | **Shopping Cart** | Add products, change quantities, remove items, and review the order total. | Adam Mohamed https://github.com/adammohamed4/ica-project-adam.git| `19004861` |
 | 4 | **Checkout and Payment** | Choose a delivery address and payment method, review the order, and place it. | Abdulrahman Izazi https://github.com/abdizazi531-cloud/ICA-project---Abdulrahman-izazi.git | `19008996` |
 | 5 | **Orders and Tracking** | View previous/current orders and check delivery progress and estimated arrival. |Abdelrahman Ghazal https://github.com/Abdelrahman-K-Ghazal/OrderDetails.git| `19004556` |
