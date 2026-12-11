@@ -1,0 +1,378 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Amazon Home Page</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background-color: #eeeeee;
+            display: flex;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 430px;
+            min-height: 100vh;
+            background-color: white;
+            overflow: hidden;
+            position: relative;
+        }
+
+        /* HEADER */
+
+        header {
+            background-color: #151b29;
+            padding: 25px;
+            height: 120px;
+        }
+
+        .username {
+            color: #aaaaaa;
+            font-size: 12px;
+            margin-bottom: 17px;
+        }
+
+        .search-bar {
+            background-color: white;
+            border-radius: 20px;
+            height: 27px;
+            display: flex;
+            align-items: center;
+            padding: 0 15px;
+            margin-bottom: 8px;
+            font-size: 12px;
+        }
+
+        .search-bar span {
+            margin-right: 35px;
+        }
+
+        .search-bar input {
+            border: none;
+            outline: none;
+            width: 100%;
+            font-size: 11px;
+            text-align: center;
+        }
+
+        .location {
+            background-color: #999999;
+            border-radius: 20px;
+            height: 27px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 11px;
+            color: #222;
+        }
+
+        .location span {
+            margin-right: 12px;
+        }
+
+        /* BANNERS */
+
+        .banners {
+            display: flex;
+            gap: 16px;
+            padding: 15px 6px;
+            overflow-x: auto;
+            scrollbar-width: none;
+        }
+
+        .banner {
+            min-width: 65%;
+            height: 230px;
+            background-color: #ff5b00;
+            color: white;
+            padding: 15px 10px;
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .banner-title {
+            background-color: white;
+            color: black;
+            font-weight: bold;
+            font-size: 17px;
+            padding: 3px;
+            width: fit-content;
+        }
+
+        .banner-title span {
+            background-color: #e52e22;
+            color: white;
+            padding: 3px;
+        }
+
+        .banner-content {
+            text-align: center;
+        }
+
+        .banner-content .discount {
+            font-size: 65px;
+            font-weight: bold;
+            color: white;
+        }
+
+        .banner-content .products {
+            font-size: 42px;
+        }
+
+        .banner-footer {
+            background-color: white;
+            color: black;
+            padding: 7px;
+            font-size: 11px;
+            font-weight: bold;
+        }
+
+        .banner-footer strong {
+            color: #009e9a;
+            font-size: 18px;
+        }
+
+        .second-banner {
+            background: linear-gradient(135deg, #ff9a27, #ed4c00);
+        }
+
+        .second-banner h2 {
+            font-size: 22px;
+            text-align: center;
+        }
+
+        /* CATEGORIES */
+
+        .categories {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 18px 5px;
+            padding: 15px 10px 20px;
+        }
+
+        .category {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 8px;
+            font-size: 12px;
+            color: #333;
+            cursor: pointer;
+        }
+
+        .category-icon {
+            width: 48px;
+            height: 48px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 32px;
+        }
+
+        /* BOTTOM NAVIGATION */
+
+        .bottom-nav {
+            position: sticky;
+            bottom: 0;
+            width: 100%;
+            height: 65px;
+            background-color: white;
+            border-top: 1px solid #dddddd;
+            display: flex;
+            justify-content: space-around;
+            align-items: center;
+        }
+
+        .nav-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 5px;
+            font-size: 11px;
+            color: #777777;
+            cursor: pointer;
+        }
+
+        .nav-item span {
+            font-size: 21px;
+        }
+
+        .nav-item.active {
+            color: #555555;
+        }
+
+        /* RESPONSIVE */
+
+        @media (max-width: 480px) {
+            body {
+                padding: 0;
+            }
+
+            .container {
+                max-width: 100%;
+            }
+        }
+
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <!-- HEADER -->
+    <header>
+
+        <div class="username">
+            Abdelrahman Sameh-home page
+        </div>
+
+        <div class="search-bar">
+            <span>🔍</span>
+            <input type="text" placeholder="search Amazon">
+        </div>
+
+        <div class="location">
+            <span>📍</span>
+            Delivering to new cairo city
+        </div>
+
+    </header>
+
+
+    <!-- PROMOTIONAL BANNERS -->
+    <section class="banners">
+
+        <div class="banner">
+
+            <div class="banner-title">
+                White <span>Friday Sale</span>
+            </div>
+
+            <div class="banner-content">
+                <div class="discount">0%</div>
+                <div class="products">🎧 📱</div>
+            </div>
+
+            <div class="banner-footer">
+                0% Interest on installments
+                <br>
+                up to 12 months
+                <br>
+                <strong>valu*</strong>
+            </div>
+
+        </div>
+
+
+        <div class="banner second-banner">
+
+            <h2>0%*</h2>
+
+            <h2>Buy everything<br>from now!</h2>
+
+            <div class="banner-content">
+                <div class="discount">0%</div>
+                <div class="products">🎧 📷</div>
+            </div>
+
+            <div class="banner-footer">
+                0% Interest on installments
+                <br>
+                <strong>valu*</strong>
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- CATEGORIES -->
+    <section class="categories">
+
+        <div class="category">
+            <div class="category-icon">🧴</div>
+            <p>beauty</p>
+        </div>
+
+        <div class="category">
+            <div class="category-icon">🛒</div>
+            <p>grocery</p>
+        </div>
+
+        <div class="category">
+            <div class="category-icon">🎧</div>
+            <p>electronics</p>
+        </div>
+
+        <div class="category">
+            <div class="category-icon">🏋️</div>
+            <p>sports</p>
+        </div>
+
+        <div class="category">
+            <div class="category-icon">🧳</div>
+            <p>mobiles</p>
+        </div>
+
+        <div class="category">
+            <div class="category-icon">📚</div>
+            <p>stationery</p>
+        </div>
+
+        <div class="category">
+            <div class="category-icon">🧸</div>
+            <p>toys</p>
+        </div>
+
+        <div class="category">
+            <div class="category-icon">🍼</div>
+            <p>Baby</p>
+        </div>
+
+    </section>
+
+
+    <!-- BOTTOM NAVIGATION -->
+    <nav class="bottom-nav">
+
+        <div class="nav-item active">
+            <span>⌂</span>
+            Home
+        </div>
+
+        <div class="nav-item">
+            <span>👤</span>
+            User
+        </div>
+
+        <div class="nav-item">
+            <span>🛒</span>
+            Cart
+        </div>
+
+        <div class="nav-item">
+            <span>ⓘ</span>
+            Info
+        </div>
+
+    </nav>
+
+</div>
+
+</body>
+</html>
