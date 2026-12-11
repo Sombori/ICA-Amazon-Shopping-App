@@ -1,0 +1,1139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#131921" />
+  <title>Amazon Shopping App — Unified Team Store</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <a href="#mainContent" class="skip-link">Skip to main content</a>
+
+  <div class="app-layout">
+    <!-- Persistent Desktop Sidebar Navigation -->
+    <aside class="sidebar" id="sidebarNav" aria-label="Primary desktop navigation">
+      <div class="sidebar-brand">
+        <button type="button" class="brand-btn" data-nav="home" aria-label="Go to Home page">
+          <span class="brand-mark">
+            <i data-lucide="shopping-bag" aria-hidden="true"></i>
+          </span>
+          <span class="brand-text">
+            <strong>amazon</strong>
+            <small>BINF 301 Unified App</small>
+          </span>
+        </button>
+      </div>
+
+      <nav class="sidebar-links" aria-label="Store sections">
+        <p class="nav-group-label">Discover</p>
+        <button type="button" class="side-link active" data-nav="home" aria-current="page">
+          <i data-lucide="home" aria-hidden="true"></i>
+          <span>Home</span>
+        </button>
+        <button type="button" class="side-link" data-nav="search">
+          <i data-lucide="search" aria-hidden="true"></i>
+          <span>Search &amp; Browse</span>
+        </button>
+        <button type="button" class="side-link" data-nav="product">
+          <i data-lucide="tag" aria-hidden="true"></i>
+          <span>Product Details</span>
+        </button>
+
+        <p class="nav-group-label">Shopping</p>
+        <button type="button" class="side-link" data-nav="cart">
+          <i data-lucide="shopping-cart" aria-hidden="true"></i>
+          <span>Shopping Cart</span>
+          <span class="nav-pill" data-badge="cart">0</span>
+        </button>
+        <button type="button" class="side-link" data-nav="checkout">
+          <i data-lucide="credit-card" aria-hidden="true"></i>
+          <span>Checkout &amp; Payment</span>
+        </button>
+        <button type="button" class="side-link" data-nav="wishlist">
+          <i data-lucide="heart" aria-hidden="true"></i>
+          <span>Wishlist</span>
+          <span class="nav-pill" data-badge="wishlist">0</span>
+        </button>
+
+        <p class="nav-group-label">Activity</p>
+        <button type="button" class="side-link" data-nav="orders">
+          <i data-lucide="package-check" aria-hidden="true"></i>
+          <span>Orders &amp; Tracking</span>
+        </button>
+        <button type="button" class="side-link" data-nav="notifications">
+          <i data-lucide="bell" aria-hidden="true"></i>
+          <span>Notifications</span>
+          <span class="nav-pill nav-pill-accent" data-badge="notifications">0</span>
+        </button>
+
+        <p class="nav-group-label">Account &amp; Lab 10 API</p>
+        <button type="button" class="side-link" data-nav="info">
+          <i data-lucide="info" aria-hidden="true"></i>
+          <span>Account, Rates &amp; Info</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <i data-lucide="shield-check" aria-hidden="true"></i>
+        <span>GIU Cairo · Unified v1.0</span>
+      </div>
+    </aside>
+
+    <!-- Mobile Slide-Over Navigation Drawer -->
+    <div class="drawer-backdrop" id="drawerBackdrop" hidden></div>
+    <aside class="nav-drawer" id="navDrawer" aria-label="Full navigation menu" aria-hidden="true">
+      <div class="drawer-header">
+        <div class="brand-inline">
+          <span class="brand-mark">
+            <i data-lucide="shopping-bag" aria-hidden="true"></i>
+          </span>
+          <span class="brand-text">
+            <strong>amazon</strong>
+            <small>All Store Features</small>
+          </span>
+        </div>
+        <button type="button" class="icon-btn" id="drawerCloseBtn" aria-label="Close navigation menu">
+          <i data-lucide="x" aria-hidden="true"></i>
+        </button>
+      </div>
+
+      <div class="drawer-currency">
+        <label for="drawerCurrencySelect">
+          <i data-lucide="globe" aria-hidden="true"></i>
+          <span>Display Currency</span>
+        </label>
+        <select id="drawerCurrencySelect" class="select-compact" aria-label="Select display currency">
+          <option value="USD">USD ($)</option>
+          <option value="EGP">EGP (E£)</option>
+          <option value="EUR">EUR (€)</option>
+          <option value="GBP">GBP (£)</option>
+          <option value="SAR">SAR (﷼)</option>
+        </select>
+      </div>
+
+      <nav class="drawer-links" aria-label="Mobile menu links">
+        <button type="button" class="side-link active" data-nav="home">
+          <i data-lucide="home" aria-hidden="true"></i>
+          <span>Home</span>
+        </button>
+        <button type="button" class="side-link" data-nav="search">
+          <i data-lucide="search" aria-hidden="true"></i>
+          <span>Search &amp; Browse</span>
+        </button>
+        <button type="button" class="side-link" data-nav="product">
+          <i data-lucide="tag" aria-hidden="true"></i>
+          <span>Product Details</span>
+        </button>
+        <button type="button" class="side-link" data-nav="cart">
+          <i data-lucide="shopping-cart" aria-hidden="true"></i>
+          <span>Shopping Cart</span>
+          <span class="nav-pill" data-badge="cart">0</span>
+        </button>
+        <button type="button" class="side-link" data-nav="checkout">
+          <i data-lucide="credit-card" aria-hidden="true"></i>
+          <span>Checkout &amp; Payment</span>
+        </button>
+        <button type="button" class="side-link" data-nav="orders">
+          <i data-lucide="package-check" aria-hidden="true"></i>
+          <span>Orders &amp; Tracking</span>
+        </button>
+        <button type="button" class="side-link" data-nav="wishlist">
+          <i data-lucide="heart" aria-hidden="true"></i>
+          <span>Wishlist</span>
+          <span class="nav-pill" data-badge="wishlist">0</span>
+        </button>
+        <button type="button" class="side-link" data-nav="notifications">
+          <i data-lucide="bell" aria-hidden="true"></i>
+          <span>Notifications</span>
+          <span class="nav-pill nav-pill-accent" data-badge="notifications">0</span>
+        </button>
+        <button type="button" class="side-link" data-nav="info">
+          <i data-lucide="info" aria-hidden="true"></i>
+          <span>Account, Rates &amp; Info</span>
+        </button>
+      </nav>
+    </aside>
+
+    <!-- Main Workspace Shell -->
+    <div class="app-shell">
+      <!-- Unified Sticky Top Header -->
+      <header class="top-header" id="topHeader">
+        <div class="header-left">
+          <button type="button" class="icon-btn mobile-only" id="menuToggleBtn" aria-label="Open navigation menu" aria-controls="navDrawer" aria-expanded="false">
+            <i data-lucide="menu" aria-hidden="true"></i>
+          </button>
+          <button type="button" class="icon-btn" id="globalBackBtn" aria-label="Go back" hidden>
+            <i data-lucide="arrow-left" aria-hidden="true"></i>
+          </button>
+          <div class="header-heading">
+            <h1 class="header-title" id="headerTitle">Amazon Store</h1>
+            <p class="header-subtitle" id="headerSubtitle">Home · New Cairo City</p>
+          </div>
+        </div>
+
+        <div class="header-actions">
+          <label class="sr-only" for="headerCurrencySelect">Global currency</label>
+          <select id="headerCurrencySelect" class="header-currency-select desktop-only" aria-label="Select global display currency">
+            <option value="USD">USD ($)</option>
+            <option value="EGP">EGP (E£)</option>
+            <option value="EUR">EUR (€)</option>
+            <option value="GBP">GBP (£)</option>
+            <option value="SAR">SAR (﷼)</option>
+          </select>
+
+          <button type="button" class="icon-btn" id="headerWishlistBtn" data-nav="wishlist" aria-label="Open Wishlist">
+            <i data-lucide="heart" aria-hidden="true"></i>
+            <span class="icon-badge" data-badge="wishlist" hidden>0</span>
+          </button>
+
+          <button type="button" class="icon-btn" id="headerNotifBtn" data-nav="notifications" aria-label="Open Notifications">
+            <i data-lucide="bell" aria-hidden="true"></i>
+            <span class="icon-badge" data-badge="notifications" hidden>0</span>
+          </button>
+
+          <button type="button" class="icon-btn desktop-only" id="headerCartBtn" data-nav="cart" aria-label="Open Shopping Cart">
+            <i data-lucide="shopping-cart" aria-hidden="true"></i>
+            <span class="icon-badge" data-badge="cart" hidden>0</span>
+          </button>
+        </div>
+      </header>
+
+      <!-- Global Dynamic Views Container -->
+      <main class="main-content" id="mainContent" tabindex="-1">
+
+        <!-- =========================================================
+             HOME VIEW — Abdelrahman Sameh (T2-19006344)
+             ========================================================= -->
+        <section class="view active" id="view-home" data-view="home" aria-label="Home page">
+          <!-- Hero Utility Strip: Search + Delivery Location -->
+          <div class="home-utility-bar">
+            <form class="search-pill-form" id="homeSearchForm" role="search">
+              <i data-lucide="search" class="search-pill-icon" aria-hidden="true"></i>
+              <input
+                type="search"
+                id="homeSearchInput"
+                placeholder="Search Amazon (e.g. AirPods Pro, TV, Jordans)..."
+                aria-label="Search Amazon products"
+              />
+              <button type="submit" class="btn-primary btn-sm">Search</button>
+            </form>
+
+            <div class="location-wrapper">
+              <button type="button" class="location-bar" id="locationBtn" aria-expanded="false" aria-controls="locationPicker">
+                <i data-lucide="map-pin" aria-hidden="true"></i>
+                <span id="locationLabel">Delivering to New Cairo City</span>
+                <i data-lucide="chevron-down" class="location-caret" aria-hidden="true"></i>
+              </button>
+
+              <div class="location-picker card" id="locationPicker" hidden>
+                <p class="picker-title">Choose delivery area</p>
+                <div class="picker-options">
+                  <button type="button" class="chip active" data-location="New Cairo City">New Cairo City</button>
+                  <button type="button" class="chip" data-location="GIU, New Administrative Capital">GIU, New Capital</button>
+                  <button type="button" class="chip" data-location="Downtown Cairo, Tahrir St">Tahrir St, Cairo</button>
+                  <button type="button" class="chip" data-location="Nile Corniche, Giza">Nile Corniche, Giza</button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Live Currency Ticker Card (Lab 10 Public REST API) -->
+          <section class="card currency-strip" id="homeCurrencyBar" aria-label="Live exchange rates">
+            <div class="currency-strip-top">
+              <div class="currency-strip-title">
+                <i data-lucide="trending-up" aria-hidden="true"></i>
+                <div>
+                  <h2>Live Store Currency</h2>
+                  <p id="homeRateStatus" class="muted-text" aria-live="polite">Loading live rates…</p>
+                </div>
+              </div>
+              <div class="currency-strip-controls">
+                <label class="sr-only" for="homeCurrencySelect">Currency</label>
+                <select id="homeCurrencySelect" class="select-compact">
+                  <option value="USD">USD ($)</option>
+                  <option value="EGP">EGP (E£)</option>
+                  <option value="EUR">EUR (€)</option>
+                  <option value="GBP">GBP (£)</option>
+                  <option value="SAR">SAR (﷼)</option>
+                </select>
+                <button type="button" class="icon-btn-outline" id="homeRateRefreshBtn" aria-label="Refresh live exchange rates" title="Refresh rates">
+                  <i data-lucide="refresh-cw" aria-hidden="true"></i>
+                </button>
+              </div>
+            </div>
+            <div class="rate-pills" id="homeRatePills"></div>
+          </section>
+
+          <!-- Promotional Banners Carousel -->
+          <section class="section-block" aria-label="Promotional offers">
+            <div class="banners-track" id="promoBanners">
+              <article class="promo-banner promo-banner-primary">
+                <div class="promo-badge">
+                  <span>White</span>
+                  <strong>Friday Sale</strong>
+                </div>
+                <div class="promo-body">
+                  <span class="promo-figure">0%</span>
+                  <div class="promo-copy">
+                    <h3>Zero-Interest Tech Deals</h3>
+                    <p>Up to 12 monthly installments on audio, mobiles &amp; smart TVs.</p>
+                  </div>
+                </div>
+                <div class="promo-footer">
+                  <span class="promo-partner">
+                    <i data-lucide="badge-percent" aria-hidden="true"></i>
+                    <span>0% interest with <strong>valu*</strong></span>
+                  </span>
+                  <button type="button" class="btn-primary btn-sm" data-nav="search" data-category="Electronics">
+                    Shop Deals
+                  </button>
+                </div>
+              </article>
+
+              <article class="promo-banner promo-banner-secondary">
+                <div class="promo-badge">
+                  <span>Featured</span>
+                  <strong>20% OFF</strong>
+                </div>
+                <div class="promo-body">
+                  <span class="promo-figure">0%*</span>
+                  <div class="promo-copy">
+                    <h3>Buy Everything From Now!</h3>
+                    <p>Save 20% on Sony WH-1000XM5 Wireless Noise-Cancelling Headphones.</p>
+                  </div>
+                </div>
+                <div class="promo-footer">
+                  <span class="promo-partner">
+                    <i data-lucide="truck" aria-hidden="true"></i>
+                    <span>Free shipping across Cairo</span>
+                  </span>
+                  <button type="button" class="btn-secondary btn-sm" data-open-product="prod-101">
+                    View Product
+                  </button>
+                </div>
+              </article>
+            </div>
+          </section>
+
+          <!-- 8-Category Grid -->
+          <section class="section-block" aria-labelledby="categoriesHeading">
+            <div class="section-header">
+              <h2 class="section-title" id="categoriesHeading">Shop by Category</h2>
+              <button type="button" class="text-link-btn" data-nav="search" data-category="All">
+                <span>Browse all</span>
+                <i data-lucide="chevron-right" aria-hidden="true"></i>
+              </button>
+            </div>
+
+            <div class="categories-grid" id="categoryGrid">
+              <button type="button" class="category-card" data-category-jump="Beauty">
+                <span class="category-icon"><i data-lucide="sparkles" aria-hidden="true"></i></span>
+                <span>Beauty</span>
+              </button>
+              <button type="button" class="category-card" data-category-jump="Grocery">
+                <span class="category-icon"><i data-lucide="shopping-basket" aria-hidden="true"></i></span>
+                <span>Grocery</span>
+              </button>
+              <button type="button" class="category-card" data-category-jump="Electronics">
+                <span class="category-icon"><i data-lucide="headphones" aria-hidden="true"></i></span>
+                <span>Electronics</span>
+              </button>
+              <button type="button" class="category-card" data-category-jump="Sports">
+                <span class="category-icon"><i data-lucide="dumbbell" aria-hidden="true"></i></span>
+                <span>Sports</span>
+              </button>
+              <button type="button" class="category-card" data-category-jump="Mobiles">
+                <span class="category-icon"><i data-lucide="smartphone" aria-hidden="true"></i></span>
+                <span>Mobiles</span>
+              </button>
+              <button type="button" class="category-card" data-category-jump="Stationery">
+                <span class="category-icon"><i data-lucide="book-open" aria-hidden="true"></i></span>
+                <span>Stationery</span>
+              </button>
+              <button type="button" class="category-card" data-category-jump="Toys">
+                <span class="category-icon"><i data-lucide="gamepad-2" aria-hidden="true"></i></span>
+                <span>Toys</span>
+              </button>
+              <button type="button" class="category-card" data-category-jump="Baby">
+                <span class="category-icon"><i data-lucide="baby" aria-hidden="true"></i></span>
+                <span>Baby</span>
+              </button>
+            </div>
+          </section>
+
+          <!-- Featured Products Grid (Populated by script.js) -->
+          <section class="section-block" aria-labelledby="featuredHeading">
+            <div class="section-header">
+              <h2 class="section-title" id="featuredHeading">Popular &amp; Trending</h2>
+              <button type="button" class="text-link-btn" data-nav="search">
+                <span>See catalog</span>
+                <i data-lucide="chevron-right" aria-hidden="true"></i>
+              </button>
+            </div>
+            <div class="products-grid" id="homeFeaturedGrid"></div>
+          </section>
+
+          <!-- Quick Shortcuts to All Connected Features -->
+          <section class="section-block" aria-labelledby="shortcutsHeading">
+            <div class="section-header">
+              <h2 class="section-title" id="shortcutsHeading">Quick Access</h2>
+              <button type="button" class="text-link-btn" data-nav="info">
+                <span>Team directory</span>
+                <i data-lucide="chevron-right" aria-hidden="true"></i>
+              </button>
+            </div>
+            <div class="shortcuts-grid">
+              <button type="button" class="shortcut-card" data-nav="orders">
+                <i data-lucide="package-check" aria-hidden="true"></i>
+                <div>
+                  <strong>Track Order</strong>
+                  <span>Order [19-4556]</span>
+                </div>
+              </button>
+              <button type="button" class="shortcut-card" data-nav="wishlist">
+                <i data-lucide="heart" aria-hidden="true"></i>
+                <div>
+                  <strong>Your Wishlist</strong>
+                  <span>Saved favorites</span>
+                </div>
+              </button>
+              <button type="button" class="shortcut-card" data-nav="notifications">
+                <i data-lucide="bell" aria-hidden="true"></i>
+                <div>
+                  <strong>Live Alerts</strong>
+                  <span>Orders &amp; offers</span>
+                </div>
+              </button>
+              <button type="button" class="shortcut-card" data-nav="checkout">
+                <i data-lucide="credit-card" aria-hidden="true"></i>
+                <div>
+                  <strong>Fast Checkout</strong>
+                  <span>Free delivery</span>
+                </div>
+              </button>
+            </div>
+          </section>
+        </section>
+
+        <!-- =========================================================
+             FEATURE 1: SEARCH & BROWSE — Abdelrahman Sameh (T2-19006344)
+             ========================================================= -->
+        <section class="view" id="view-search" data-view="search" aria-label="Search and browse products" hidden>
+          <div class="view-meta">
+            <span>Feature 1 — Search &amp; Browse</span>
+            <span>Abdelrahman Sameh · T2-19006344</span>
+          </div>
+
+          <section class="card search-controls-card">
+            <form class="search-pill-form search-pill-bordered" id="searchForm" role="search">
+              <i data-lucide="search" class="search-pill-icon" aria-hidden="true"></i>
+              <input
+                type="search"
+                id="mainSearchInput"
+                value=""
+                placeholder="Search products or type 'airpods pro'..."
+                aria-label="Search products"
+              />
+              <button type="button" class="icon-btn-ghost" id="clearSearchBtn" aria-label="Clear search query" hidden>
+                <i data-lucide="x" aria-hidden="true"></i>
+              </button>
+              <button type="submit" class="btn-primary btn-sm">Go</button>
+            </form>
+
+            <div class="search-filter-row">
+              <div class="chip-scroll" id="searchCategoryPills" role="group" aria-label="Filter by category"></div>
+              <div class="sort-wrapper">
+                <label class="sr-only" for="searchSortSelect">Sort products</label>
+                <select id="searchSortSelect" class="select-compact">
+                  <option value="featured">Sort: Featured</option>
+                  <option value="price-asc">Price: Low to High</option>
+                  <option value="price-desc">Price: High to Low</option>
+                  <option value="rating-desc">Top Rated</option>
+                </select>
+              </div>
+            </div>
+
+            <p class="result-note" id="searchResultNote" aria-live="polite" hidden></p>
+          </section>
+
+          <!-- Instant Search Suggestions -->
+          <section class="card" id="searchSuggestionsSection" aria-labelledby="suggestionsHeading">
+            <div class="section-header compact">
+              <h2 class="card-heading" id="suggestionsHeading">Quick Suggestions</h2>
+            </div>
+            <div class="suggestions-list" id="searchSuggestionsList"></div>
+          </section>
+
+          <!-- Filtered Catalog Grid -->
+          <section class="section-block" aria-labelledby="searchResultsHeading">
+            <div class="section-header">
+              <h2 class="section-title" id="searchResultsHeading">Matching Products</h2>
+              <span class="muted-text" id="searchResultsCount">0 items</span>
+            </div>
+            <div class="products-grid" id="searchResultsGrid"></div>
+
+            <div class="card empty-state" id="searchEmptyState" hidden>
+              <span class="empty-icon"><i data-lucide="search-x" aria-hidden="true"></i></span>
+              <h3>No matching products or suggestions</h3>
+              <p>Try searching for AirPods Pro, headphones, sneakers, smart TV, or reset your category filter.</p>
+              <button type="button" class="btn-primary" id="resetSearchBtn">Reset Filters</button>
+            </div>
+          </section>
+        </section>
+
+        <!-- =========================================================
+             FEATURE 2: PRODUCT DETAILS — Mahmoud Kalash (T8-19005706)
+             ========================================================= -->
+        <section class="view" id="view-product" data-view="product" aria-label="Product details" hidden>
+          <div class="view-meta">
+            <span>Feature 2 — Product Details</span>
+            <span>Mahmoud Kalash · T8-19005706</span>
+          </div>
+
+          <!-- Quick Product Switcher Strip -->
+          <div class="chip-scroll" id="productQuickSwitch" role="group" aria-label="Switch featured product"></div>
+
+          <div class="product-layout">
+            <!-- Left Column: Image Gallery -->
+            <section class="card image-gallery-card">
+              <span class="deal-badge" id="pdDealBadge">20% OFF</span>
+              <div class="main-image-box">
+                <img
+                  id="pdMainImg"
+                  src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&fit=crop&w=800&q=80"
+                  alt="Sony WH-1000XM5 Wireless Noise-Cancelling Headphones"
+                />
+              </div>
+              <div class="thumbnail-row" id="pdThumbnailRow" role="group" aria-label="Product angles"></div>
+            </section>
+
+            <!-- Right Column: Details, Currency API, Actions & Reviews -->
+            <div class="details-column">
+              <section class="card">
+                <span class="category-pill" id="pdCategoryTag">Electronics</span>
+                <h2 class="product-detail-title" id="pdName">Sony WH-1000XM5 Wireless Noise-Cancelling Headphones</h2>
+
+                <div class="price-stock-row">
+                  <div class="price-stack">
+                    <span class="product-detail-price" id="pdPrice">$279.99</span>
+                    <s class="old-price" id="pdOldPrice">$349.99</s>
+                  </div>
+                  <span class="status-badge badge-success" id="pdStockBadge">
+                    <i data-lucide="check-circle-2" aria-hidden="true"></i>
+                    <span>In Stock</span>
+                  </span>
+                </div>
+
+                <!-- Live Public Currency Converter (Lab 10) -->
+                <div class="currency-inline-box">
+                  <div class="currency-inline-row">
+                    <label for="pdCurrencySelect">
+                      <i data-lucide="globe" aria-hidden="true"></i>
+                      <span>Live Price Currency:</span>
+                    </label>
+                    <select id="pdCurrencySelect" class="select-compact">
+                      <option value="USD" selected>USD ($)</option>
+                      <option value="EGP">EGP (Live Rate)</option>
+                      <option value="EUR">EUR (€ Live Rate)</option>
+                      <option value="GBP">GBP (£ Live Rate)</option>
+                      <option value="SAR">SAR (Live Rate)</option>
+                    </select>
+                    <button type="button" class="icon-btn-outline" id="pdRefreshRateBtn" aria-label="Refresh exchange rate" title="Refresh rate">
+                      <i data-lucide="refresh-cw" aria-hidden="true"></i>
+                    </button>
+                  </div>
+                  <span class="api-status-text" id="pdApiStatus" aria-live="polite">Live rate ready</span>
+                </div>
+
+                <div class="rating-row">
+                  <span class="rating-stars" id="pdRatingStars" aria-hidden="true"></span>
+                  <strong id="pdRatingValue">4.8</strong>
+                  <span class="muted-text" id="pdReviewCount">(2 reviews)</span>
+                </div>
+
+                <!-- Acceptance Criteria Demo Toggle -->
+                <div class="demo-toggle">
+                  <label class="checkbox-label" for="pdOutOfStockToggle">
+                    <input type="checkbox" id="pdOutOfStockToggle" />
+                    <span>Simulate Out of Stock / Unavailable State</span>
+                  </label>
+                </div>
+              </section>
+
+              <section class="card">
+                <h3 class="card-heading">Description</h3>
+                <p class="body-text" id="pdDescription">
+                  Industry-leading noise cancellation with dual processors, 30-hour battery life, crystal-clear hands-free calling, and lightweight memory-foam comfort.
+                </p>
+              </section>
+
+              <section class="actions-stack" aria-label="Product actions">
+                <div class="alert-banner alert-danger" id="pdUnavailableBanner" role="alert" hidden>
+                  <i data-lucide="alert-circle" aria-hidden="true"></i>
+                  <span>This item is currently unavailable and cannot be ordered.</span>
+                </div>
+
+                <button type="button" class="btn-primary btn-lg" id="pdAddToCartBtn">
+                  <i data-lucide="shopping-cart" aria-hidden="true"></i>
+                  <span>Add to Cart</span>
+                </button>
+
+                <button type="button" class="btn-secondary btn-lg" id="pdSaveWishlistBtn">
+                  <i data-lucide="heart" aria-hidden="true"></i>
+                  <span>Save to Wishlist</span>
+                </button>
+
+                <p class="alert-banner alert-success" id="pdFeedbackMsg" role="status" aria-live="polite" hidden></p>
+              </section>
+
+              <!-- Customer Reviews -->
+              <section class="card">
+                <h3 class="card-heading">Customer Reviews</h3>
+                <div class="reviews-list" id="pdReviewsList"></div>
+
+                <form class="review-form" id="pdReviewForm">
+                  <h4 class="sub-heading">Write a Review</h4>
+                  <div class="form-grid-2">
+                    <input type="text" id="reviewerName" class="text-input" placeholder="Your name" required />
+                    <label class="sr-only" for="reviewerRating">Star rating</label>
+                    <select id="reviewerRating" class="text-input">
+                      <option value="5">5 Stars — Excellent</option>
+                      <option value="4">4 Stars — Very Good</option>
+                      <option value="3">3 Stars — Average</option>
+                      <option value="2">2 Stars — Fair</option>
+                      <option value="1">1 Star — Poor</option>
+                    </select>
+                  </div>
+                  <textarea id="reviewerComment" class="text-input" rows="2" placeholder="Share your experience with this product..." required></textarea>
+                  <button type="submit" class="btn-dark">
+                    <i data-lucide="send" aria-hidden="true"></i>
+                    <span>Submit Review</span>
+                  </button>
+                </form>
+              </section>
+            </div>
+          </div>
+        </section>
+
+        <!-- =========================================================
+             FEATURE 3: SHOPPING CART — Adam Mohamed (T5-19004861)
+             ========================================================= -->
+        <section class="view" id="view-cart" data-view="cart" aria-label="Shopping cart" hidden>
+          <div class="view-meta">
+            <span>Feature 3 — Shopping Cart</span>
+            <span>Adam Mohamed · T5-19004861</span>
+          </div>
+
+          <div class="section-header">
+            <h2 class="section-title">Your Cart <span class="muted-text" id="cartItemCountCaption">(0 items)</span></h2>
+            <button type="button" class="btn-outline btn-sm" id="cartClearBtn">
+              <i data-lucide="trash-2" aria-hidden="true"></i>
+              <span>Clear</span>
+            </button>
+          </div>
+
+          <div class="two-col-layout" id="cartContent" hidden>
+            <div class="stack-list" id="cartList"></div>
+
+            <aside class="sticky-col">
+              <section class="card summary-card">
+                <h3 class="card-heading">Order Summary</h3>
+
+                <form class="promo-form" id="cartPromoForm">
+                  <label class="sr-only" for="cartPromoInput">Promo code</label>
+                  <input type="text" id="cartPromoInput" class="text-input" placeholder="Promo code (try GIU10)" />
+                  <button type="submit" class="btn-outline btn-sm">Apply</button>
+                </form>
+                <p class="promo-msg" id="cartPromoMsg" aria-live="polite" hidden></p>
+
+                <div class="summary-rows">
+                  <div class="summary-row">
+                    <span class="muted-text">Subtotal</span>
+                    <span id="cartSubtotal">$0.00</span>
+                  </div>
+                  <div class="summary-row" id="cartDiscountRow" hidden>
+                    <span class="muted-text">Promo discount (10%)</span>
+                    <span class="text-success" id="cartDiscountAmount">-$0.00</span>
+                  </div>
+                  <div class="summary-row">
+                    <span class="muted-text">Shipping</span>
+                    <span class="text-success" id="cartShipping">Free</span>
+                  </div>
+                  <div class="summary-row summary-total">
+                    <span>Total</span>
+                    <span id="cartTotal">$0.00</span>
+                  </div>
+                </div>
+                <p class="tiny-note" id="cartCurrencyNote">Prices displayed in USD</p>
+
+                <button type="button" class="btn-primary btn-lg" id="cartCheckoutBtn">
+                  <span>Proceed to Checkout</span>
+                  <i data-lucide="arrow-right" aria-hidden="true"></i>
+                </button>
+                <button type="button" class="btn-secondary" id="cartContinueBtn" data-nav="search">
+                  Continue Shopping
+                </button>
+              </section>
+            </aside>
+          </div>
+
+          <section class="card empty-state" id="cartEmptyState" hidden>
+            <span class="empty-icon"><i data-lucide="shopping-cart" aria-hidden="true"></i></span>
+            <h3>Your cart is empty</h3>
+            <p>Add some items to get started or restore the team's default sample items.</p>
+            <div class="empty-actions">
+              <button type="button" class="btn-primary" id="cartEmptyShopBtn" data-nav="home">Continue Shopping</button>
+              <button type="button" class="btn-outline" id="cartRestoreBtn">Restore Sample Items</button>
+            </div>
+          </section>
+        </section>
+
+        <!-- =========================================================
+             FEATURE 4: CHECKOUT & PAYMENT — Abdulrahman Izazi (T7-19008996)
+             ========================================================= -->
+        <section class="view" id="view-checkout" data-view="checkout" aria-label="Checkout and payment" hidden>
+          <div class="view-meta">
+            <span>Feature 4 — Checkout &amp; Payment</span>
+            <span>Abdulrahman Izazi · T7-19008996</span>
+          </div>
+
+          <div class="section-header">
+            <h2 class="section-title">Checkout <span class="muted-text" id="checkoutItemCountCaption">(0 items)</span></h2>
+            <button type="button" class="text-link-btn" data-nav="cart">
+              <i data-lucide="pencil" aria-hidden="true"></i>
+              <span>Edit cart</span>
+            </button>
+          </div>
+
+          <!-- Guard when Cart is Empty -->
+          <section class="card empty-state" id="checkoutEmptyGuard" hidden>
+            <span class="empty-icon"><i data-lucide="credit-card" aria-hidden="true"></i></span>
+            <h3>Nothing ready for checkout</h3>
+            <p>Your cart is currently empty. Add products before placing an order.</p>
+            <div class="empty-actions">
+              <button type="button" class="btn-primary" data-nav="cart">Go to Shopping Cart</button>
+              <button type="button" class="btn-outline" data-nav="search">Browse Catalog</button>
+            </div>
+          </section>
+
+          <div class="two-col-layout" id="checkoutContent">
+            <div class="stack-list">
+              <!-- Delivery Address -->
+              <section class="card">
+                <h3 class="card-heading">
+                  <i data-lucide="map-pin" aria-hidden="true"></i>
+                  <span>Delivery Address</span>
+                </h3>
+                <div class="radio-list" id="checkoutAddressList" role="radiogroup" aria-label="Delivery address"></div>
+
+                <button type="button" class="add-address-btn" id="toggleAddAddressBtn" aria-expanded="false" aria-controls="addAddressForm">
+                  <i data-lucide="plus" aria-hidden="true"></i>
+                  <span>Add new address</span>
+                </button>
+
+                <form class="inline-form" id="addAddressForm" hidden>
+                  <div class="form-grid-2">
+                    <input type="text" id="newAddrLabel" class="text-input" placeholder="Label (e.g. Dorm, Parents)" required />
+                    <input type="tel" id="newAddrPhone" class="text-input" placeholder="Phone number" required />
+                  </div>
+                  <input type="text" id="newAddrStreet" class="text-input" placeholder="Full street address, city, Egypt" required />
+                  <div class="form-actions-row">
+                    <button type="submit" class="btn-dark btn-sm">Save Address</button>
+                    <button type="button" class="btn-outline btn-sm" id="cancelAddAddressBtn">Cancel</button>
+                  </div>
+                </form>
+              </section>
+
+              <!-- Payment Method -->
+              <section class="card">
+                <h3 class="card-heading">
+                  <i data-lucide="wallet" aria-hidden="true"></i>
+                  <span>Payment Method</span>
+                </h3>
+                <div class="radio-list" id="checkoutPaymentList" role="radiogroup" aria-label="Payment method"></div>
+              </section>
+
+              <!-- Order Items Preview -->
+              <section class="card">
+                <h3 class="card-heading">
+                  <i data-lucide="package" aria-hidden="true"></i>
+                  <span>Items in Checkout</span>
+                </h3>
+                <div class="compact-items-list" id="checkoutItemsList"></div>
+              </section>
+            </div>
+
+            <!-- Checkout Order Summary -->
+            <aside class="sticky-col">
+              <section class="card summary-card">
+                <h3 class="card-heading">Order Summary</h3>
+                <div class="summary-rows">
+                  <div class="summary-row">
+                    <span class="muted-text">Subtotal</span>
+                    <span id="checkoutSubtotal">$0.00</span>
+                  </div>
+                  <div class="summary-row" id="checkoutDiscountRow" hidden>
+                    <span class="muted-text">Promo discount</span>
+                    <span class="text-success" id="checkoutDiscount">-$0.00</span>
+                  </div>
+                  <div class="summary-row">
+                    <span class="muted-text">Shipping</span>
+                    <span class="text-success" id="checkoutShipping">Free</span>
+                  </div>
+                  <div class="summary-row summary-total">
+                    <span>Total</span>
+                    <span id="checkoutTotal">$0.00</span>
+                  </div>
+                </div>
+
+                <div class="alert-banner alert-danger" id="checkoutAlert" role="alert" hidden></div>
+
+                <button type="button" class="btn-primary btn-lg" id="placeOrderBtn">
+                  <i data-lucide="lock" aria-hidden="true"></i>
+                  <span>Place order · $0.00</span>
+                </button>
+                <p class="tiny-note">
+                  <i data-lucide="shield-check" aria-hidden="true"></i>
+                  <span>Placing an order updates Orders &amp; Tracking and Notifications live.</span>
+                </p>
+              </section>
+            </aside>
+          </div>
+        </section>
+
+        <!-- =========================================================
+             FEATURE 5: ORDERS & TRACKING — Abdelrahman Ghazal (T5-19004556)
+             ========================================================= -->
+        <section class="view" id="view-orders" data-view="orders" aria-label="Orders and tracking" hidden>
+          <div class="view-meta">
+            <span>Feature 5 — Orders &amp; Tracking</span>
+            <span>Abdelrahman Ghazal · T5-19004556</span>
+          </div>
+
+          <!-- Switch between Default Order [19-4556] and Newly Placed Orders -->
+          <div class="chip-scroll" id="orderSelectorList" role="tablist" aria-label="Select order to track"></div>
+
+          <div class="order-header-banner">
+            <div>
+              <h2 class="section-title" id="orderNumberHeading">Order [19-4556]</h2>
+              <p class="muted-text" id="orderPlacedDate">Placed on 9/11/2026</p>
+            </div>
+            <span class="category-pill" id="orderPaymentBadge">Visa ending 4242</span>
+          </div>
+
+          <!-- Delivery Tracking Timeline Card -->
+          <section class="card tracking-card">
+            <div class="tracking-header">
+              <div class="tracking-meta">
+                <div>
+                  <span class="tiny-label">Estimated delivery</span>
+                  <strong id="orderEstDelivery">13/11/2026</strong>
+                </div>
+                <div>
+                  <span class="tiny-label">Current status</span>
+                  <span class="status-badge badge-info" id="orderCurrentStatus">Shipped</span>
+                </div>
+              </div>
+              <button type="button" class="btn-outline btn-sm" id="orderAdvanceBtn">
+                <i data-lucide="fast-forward" aria-hidden="true"></i>
+                <span>Simulate Next Step</span>
+              </button>
+            </div>
+
+            <ol class="tracking-steps" id="orderStepsList" aria-label="Delivery progress"></ol>
+          </section>
+
+          <div class="two-col-layout">
+            <!-- Items in Order -->
+            <section class="card">
+              <h3 class="card-heading">Items in This Order</h3>
+              <div class="compact-items-list" id="orderItemsList"></div>
+            </section>
+
+            <!-- Shipping Address + Order Summary -->
+            <div class="stack-list">
+              <section class="card">
+                <h3 class="card-heading">
+                  <i data-lucide="map-pin" aria-hidden="true"></i>
+                  <span>Shipping Address</span>
+                </h3>
+                <address class="shipping-address" id="orderAddressDetails">
+                  <p>Administrative Capital, Regional Ring Rd, Cairo Governorate Desert, Cairo Governorate 4824208</p>
+                  <p>German International University</p>
+                  <p>Cairo, New Administrative Capital, Egypt</p>
+                  <p>Phone Number: 01123456789</p>
+                </address>
+              </section>
+
+              <section class="card summary-card">
+                <h3 class="card-heading">Order Summary</h3>
+                <div class="summary-rows">
+                  <div class="summary-row">
+                    <span class="muted-text">Subtotal</span>
+                    <span id="orderSubtotal">$749.97</span>
+                  </div>
+                  <div class="summary-row" id="orderDiscountRow" hidden>
+                    <span class="muted-text">Discount</span>
+                    <span class="text-success" id="orderDiscount">-$0.00</span>
+                  </div>
+                  <div class="summary-row">
+                    <span class="muted-text">Shipping</span>
+                    <span class="text-success" id="orderShipping">Free</span>
+                  </div>
+                  <div class="summary-row summary-total">
+                    <span>Total</span>
+                    <span id="orderTotal">$749.97</span>
+                  </div>
+                </div>
+                <button type="button" class="btn-secondary" id="orderTrackAlertsBtn">
+                  <i data-lucide="bell" aria-hidden="true"></i>
+                  <span>View Order Notifications</span>
+                </button>
+              </section>
+            </div>
+          </div>
+        </section>
+
+        <!-- =========================================================
+             FEATURE 6: WISHLIST — Saeed Ahmed (T7-19004293)
+             ========================================================= -->
+        <section class="view" id="view-wishlist" data-view="wishlist" aria-label="Wishlist" hidden>
+          <div class="view-meta">
+            <span>Feature 6 — Wishlist</span>
+            <span>Saeed Ahmed · T7-19004293</span>
+          </div>
+
+          <div class="section-header wrap-header">
+            <h2 class="section-title" id="wishlistCountHeading">Wishlist (4 items)</h2>
+            <div class="inline-controls">
+              <label class="sr-only" for="wishlistFilterSelect">Filter wishlist items</label>
+              <select id="wishlistFilterSelect" class="select-compact">
+                <option value="all">All Items</option>
+                <option value="in-stock">In Stock Only</option>
+                <option value="out-of-stock">Out of Stock</option>
+              </select>
+              <button type="button" class="btn-outline btn-sm" id="wishlistMoveAllBtn">
+                <i data-lucide="shopping-cart" aria-hidden="true"></i>
+                <span>Move All Available</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="wishlist-grid" id="wishlistList"></div>
+
+          <section class="card empty-state" id="wishlistEmptyState" hidden>
+            <span class="empty-icon"><i data-lucide="heart" aria-hidden="true"></i></span>
+            <h3>Your wishlist is empty</h3>
+            <p>Save items you love so you can easily find them or move them to your cart later.</p>
+            <div class="empty-actions">
+              <button type="button" class="btn-primary" id="wishlistBrowseBtn" data-nav="search">Browse Products</button>
+              <button type="button" class="btn-outline" id="wishlistRestoreBtn">Restore Sample Items</button>
+            </div>
+          </section>
+        </section>
+
+        <!-- =========================================================
+             FEATURE 7: NOTIFICATIONS — Omar Gohar (T7-19008090)
+             ========================================================= -->
+        <section class="view" id="view-notifications" data-view="notifications" aria-label="Notifications" hidden>
+          <div class="view-meta">
+            <span>Feature 7 — Notifications</span>
+            <span>Omar Gohar · T7-19008090</span>
+          </div>
+
+          <div class="section-header wrap-header">
+            <div>
+              <h2 class="section-title">Notifications</h2>
+              <p class="muted-text" id="notifUnreadSummary">2 unread updates</p>
+            </div>
+            <div class="inline-controls">
+              <button type="button" class="btn-outline btn-sm" id="notifMarkAllBtn">
+                <i data-lucide="check-check" aria-hidden="true"></i>
+                <span>Mark all read</span>
+              </button>
+              <button type="button" class="btn-outline btn-sm" id="notifClearReadBtn">
+                <i data-lucide="trash-2" aria-hidden="true"></i>
+                <span>Clear read</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Filter Chips -->
+          <div class="chip-scroll" id="notifFilters" role="group" aria-label="Notification filters">
+            <button type="button" class="chip active" data-filter="all">All</button>
+            <button type="button" class="chip" data-filter="order">Orders</button>
+            <button type="button" class="chip" data-filter="offer">Offers</button>
+          </div>
+
+          <!-- Live Notification Demo Controls (Preserved from Feature 7 AC) -->
+          <section class="card demo-panel" aria-label="Notification demo controls">
+            <span class="demo-label">
+              <i data-lucide="flask-conical" aria-hidden="true"></i>
+              <span>Simulate Events:</span>
+            </span>
+            <div class="demo-actions">
+              <button type="button" class="btn-outline btn-sm" id="demoPlaceOrderBtn">
+                <i data-lucide="package-plus" aria-hidden="true"></i>
+                <span>Place order</span>
+              </button>
+              <button type="button" class="btn-outline btn-sm" id="demoAdvanceOrderBtn">
+                <i data-lucide="truck" aria-hidden="true"></i>
+                <span>Update status</span>
+              </button>
+              <button type="button" class="btn-primary btn-sm" id="demoNewOfferBtn">
+                <i data-lucide="badge-percent" aria-hidden="true"></i>
+                <span>New offer</span>
+              </button>
+            </div>
+          </section>
+
+          <ul class="notif-list" id="notifList" aria-live="polite"></ul>
+
+          <section class="card empty-state" id="notifEmptyState" hidden>
+            <span class="empty-icon"><i data-lucide="bell-off" aria-hidden="true"></i></span>
+            <h3>No notifications here yet</h3>
+            <p>Order updates and special offers will appear here as they happen.</p>
+          </section>
+        </section>
+
+        <!-- =========================================================
+             ACCOUNT, LAB 10 LIVE API & TEAM INFO HUB (Zero Dead Ends)
+             ========================================================= -->
+        <section class="view" id="view-info" data-view="info" aria-label="Account, live currency API, and team info" hidden>
+          <!-- Shopper Overview Card -->
+          <section class="card profile-card">
+            <div class="profile-avatar" aria-hidden="true">
+              <i data-lucide="user" aria-hidden="true"></i>
+            </div>
+            <div class="profile-details">
+              <h2>GIU Student Shopper</h2>
+              <p class="muted-text">German International University · New Administrative Capital, Cairo</p>
+              <span class="status-badge badge-success">
+                <i data-lucide="check-circle-2" aria-hidden="true"></i>
+                <span>Prime Free Shipping Active</span>
+              </span>
+            </div>
+          </section>
+
+          <!-- Interactive Activity Stats -->
+          <section class="stats-grid" aria-label="Account summary">
+            <button type="button" class="card stat-card" data-nav="cart">
+              <i data-lucide="shopping-cart" aria-hidden="true"></i>
+              <strong id="statCartCount">0</strong>
+              <span>Cart Items</span>
+            </button>
+            <button type="button" class="card stat-card" data-nav="wishlist">
+              <i data-lucide="heart" aria-hidden="true"></i>
+              <strong id="statWishlistCount">0</strong>
+              <span>Wishlist</span>
+            </button>
+            <button type="button" class="card stat-card" data-nav="orders">
+              <i data-lucide="package-check" aria-hidden="true"></i>
+              <strong id="statOrdersCount">1</strong>
+              <span>Orders</span>
+            </button>
+            <button type="button" class="card stat-card" data-nav="notifications">
+              <i data-lucide="bell" aria-hidden="true"></i>
+              <strong id="statAlertsCount">0</strong>
+              <span>Unread Alerts</span>
+            </button>
+          </section>
+
+          <!-- Lab 10 Live Public REST API Dashboard -->
+          <section class="card api-dashboard-card" aria-labelledby="apiDashHeading">
+            <div class="section-header wrap-header">
+              <div>
+                <h3 class="card-heading" id="apiDashHeading">
+                  <i data-lucide="globe" aria-hidden="true"></i>
+                  <span>Live Exchange Rates (Open ExchangeRate API)</span>
+                </h3>
+                <p class="muted-text" id="apiDashboardStatus" aria-live="polite">Connecting to live REST API…</p>
+                <p class="tiny-note" id="apiDashboardUpdated"></p>
+              </div>
+              <button type="button" class="btn-outline btn-sm" id="apiDashboardRefreshBtn">
+                <i data-lucide="refresh-cw" aria-hidden="true"></i>
+                <span>Refresh Live Data</span>
+              </button>
+            </div>
+
+            <div class="alert-banner alert-danger" id="apiErrorBox" role="alert" hidden>
+              <i data-lucide="wifi-off" aria-hidden="true"></i>
+              <span>Could not reach the live API. Showing cached fallback exchange rates.</span>
+              <button type="button" class="btn-outline btn-sm" id="apiRetryBtn">Retry</button>
+            </div>
+
+            <div class="rates-grid" id="apiRatesGrid"></div>
+
+            <!-- Interactive Live Price Calculator -->
+            <div class="rate-calculator">
+              <h4 class="sub-heading">Quick Currency Converter (Base: USD)</h4>
+              <div class="calc-row">
+                <label class="sr-only" for="calcAmountInput">Amount in USD</label>
+                <input type="number" id="calcAmountInput" class="text-input" value="100" min="0" step="0.01" />
+                <i data-lucide="arrow-right" aria-hidden="true"></i>
+                <label class="sr-only" for="calcTargetSelect">Target currency</label>
+                <select id="calcTargetSelect" class="text-input">
+                  <option value="EGP" selected>EGP — Egyptian Pound</option>
+                  <option value="EUR">EUR — Euro</option>
+                  <option value="GBP">GBP — British Pound</option>
+                  <option value="SAR">SAR — Saudi Riyal</option>
+                  <option value="AED">AED — UAE Dirham</option>
+                </select>
+                <div class="calc-output" id="calcResultValue" aria-live="polite">—</div>
+              </div>
+            </div>
+          </section>
+
+          <!-- Unified Team Feature Directory -->
+          <section class="section-block" aria-labelledby="teamDirectoryHeading">
+            <div class="section-header">
+              <h3 class="section-title" id="teamDirectoryHeading">Team Contributions Directory</h3>
+              <span class="muted-text">BINF 301 · All Views Connected</span>
+            </div>
+            <div class="team-grid" id="teamDirectoryGrid"></div>
+          </section>
+        </section>
+      </main>
+
+      <!-- Thumb-Friendly Mobile Bottom Navigation (iPhone 18 Pro Max Safe-Area Aware) -->
+      <nav class="bottom-nav" id="bottomNav" aria-label="Mobile bottom navigation">
+        <button type="button" class="bottom-nav-btn active" data-nav="home" aria-current="page">
+          <i data-lucide="home" aria-hidden="true"></i>
+          <span>Home</span>
+        </button>
+        <button type="button" class="bottom-nav-btn" data-nav="search">
+          <i data-lucide="search" aria-hidden="true"></i>
+          <span>Search</span>
+        </button>
+        <button type="button" class="bottom-nav-btn" data-nav="cart">
+          <span class="nav-icon-wrap">
+            <i data-lucide="shopping-cart" aria-hidden="true"></i>
+            <span class="icon-badge" data-badge="cart" hidden>0</span>
+          </span>
+          <span>Cart</span>
+        </button>
+        <button type="button" class="bottom-nav-btn" data-nav="orders">
+          <i data-lucide="package-check" aria-hidden="true"></i>
+          <span>Orders</span>
+        </button>
+        <button type="button" class="bottom-nav-btn" data-nav="info">
+          <i data-lucide="user-circle" aria-hidden="true"></i>
+          <span>Info</span>
+        </button>
+      </nav>
+    </div>
+  </div>
+
+  <!-- Global Accessible Toast Notification -->
+  <div class="global-toast" id="globalToast" role="status" aria-live="polite" hidden></div>
+
+  <!-- Unified Icon Library (Lucide Icons CDN) -->
+  <script src="https://unpkg.com/lucide@0.469.0/dist/umd/lucide.min.js"></script>
+  <!-- Unified Application Logic -->
+  <script src="script.js"></script>
+</body>
+</html>
